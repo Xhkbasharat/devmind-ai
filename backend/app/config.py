@@ -50,13 +50,24 @@ class Settings(BaseSettings):
             try:
                 parsed = json.loads(value)
                 if isinstance(parsed, list):
-                    return parsed
+                    return [
+                        origin.rstrip("/")
+                        for origin in parsed
+                        if isinstance(origin, str) and origin.strip()
+                    ]
             except json.JSONDecodeError:
                 return [
-                    origin.strip()
+                    origin.strip().rstrip("/")
                     for origin in value.split(",")
                     if origin.strip()
                 ]
+
+        if isinstance(value, list):
+            return [
+                origin.strip().rstrip("/")
+                for origin in value
+                if isinstance(origin, str) and origin.strip()
+            ]
 
         return value
 
@@ -67,7 +78,6 @@ class Settings(BaseSettings):
             raise ValueError(
                 "SECRET_KEY must contain at least 32 characters."
             )
-
         return value
 
 
