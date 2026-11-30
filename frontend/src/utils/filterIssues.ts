@@ -23,9 +23,17 @@ export interface IssueFilters {
 function normalizeSeverity(severity?: string): string {
   const normalized = severity?.toLowerCase().trim() || "info";
 
-  return normalized === "informational"
-    ? "info"
-    : normalized;
+  const aliases: Record<string, string> = {
+    informational: "info",
+    notice: "info",
+    warning: "medium",
+    moderate: "medium",
+    severe: "high",
+    blocker: "critical",
+    fatal: "critical",
+  };
+
+  return aliases[normalized] ?? normalized;
 }
 
 export function filterIssues<T extends FilterableIssue>(
