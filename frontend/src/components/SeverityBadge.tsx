@@ -1,5 +1,4 @@
 
-
 import {
   AlertCircle,
   AlertTriangle,
@@ -21,7 +20,14 @@ interface SeverityBadgeProps {
   severity?: string;
 }
 
-const severityConfig = {
+const severityConfig: Record<
+  IssueSeverity,
+  {
+    label: string;
+    className: string;
+    icon: typeof ShieldAlert;
+  }
+> = {
   critical: {
     label: "Critical",
     className: "severity-critical",
@@ -49,23 +55,31 @@ const severityConfig = {
   },
 };
 
+function normalizeSeverity(severity?: string): IssueSeverity {
+  const normalized = severity?.toLowerCase().trim() || "info";
+
+  const aliases: Record<string, IssueSeverity> = {
+    informational: "info",
+    notice: "info",
+    warning: "medium",
+    moderate: "medium",
+    severe: "high",
+    blocker: "critical",
+    fatal: "critical",
+  };
+
+  if (normalized in severityConfig) {
+    return normalized as IssueSeverity;
+  }
+
+  return aliases[normalized] ?? "info";
+}
+
 export default function SeverityBadge({
   severity = "info",
 }: SeverityBadgeProps) {
-  const normalizedSeverity = severity
-    .toLowerCase()
-    .trim();
-
-  const normalizedValue =
-    normalizedSeverity === "informational"
-      ? "info"
-      : normalizedSeverity;
-
-  const config =
-    severityConfig[
-      normalizedValue as IssueSeverity
-    ] ?? severityConfig.info;
-
+  const normalizedValue = normalizeSeverity(severity);
+  const config = severityConfig[normalizedValue];
   const SeverityIcon = config.icon;
 
   return (
