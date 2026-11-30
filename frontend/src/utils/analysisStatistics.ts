@@ -11,6 +11,22 @@ export interface AnalysisStatistics {
   unresolved: number;
 }
 
+function normalizeSeverity(severity?: string): string {
+  const normalized = severity?.toLowerCase().trim() || "info";
+
+  const aliases: Record<string, string> = {
+    informational: "info",
+    notice: "info",
+    warning: "medium",
+    moderate: "medium",
+    severe: "high",
+    blocker: "critical",
+    fatal: "critical",
+  };
+
+  return aliases[normalized] ?? normalized;
+}
+
 export function calculateAnalysisStatistics(
   issues: FilterableIssue[]
 ): AnalysisStatistics {
@@ -25,8 +41,7 @@ export function calculateAnalysisStatistics(
   };
 
   for (const issue of issues) {
-    const severity =
-      issue.severity?.toLowerCase().trim() || "info";
+    const severity = normalizeSeverity(issue.severity);
 
     switch (severity) {
       case "critical":
@@ -48,7 +63,6 @@ export function calculateAnalysisStatistics(
         break;
 
       case "info":
-      case "informational":
         statistics.info++;
         break;
 
