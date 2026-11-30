@@ -56,8 +56,13 @@ export default function AnalysisStatisticsCard({
   ];
 
   return (
-    <section className="workspace-panel analysis-statistics">
-      <h3>Analysis Statistics</h3>
+    <section
+      className="workspace-panel analysis-statistics"
+      aria-labelledby="analysis-statistics-heading"
+    >
+      <h3 id="analysis-statistics-heading">
+        Analysis Statistics
+      </h3>
 
       <div className="analysis-statistics-grid">
         {cards.map((card) => {
@@ -69,7 +74,7 @@ export default function AnalysisStatisticsCard({
               key={card.label}
             >
               <div className="analysis-statistics-icon">
-                <Icon size={19} />
+                <Icon size={19} aria-hidden="true" />
               </div>
 
               <strong>{card.value}</strong>
@@ -80,7 +85,7 @@ export default function AnalysisStatisticsCard({
       </div>
 
       <div className="analysis-statistics-footer">
-        <span>High-priority findings</span>
+        <span>Critical and high-priority findings</span>
         <strong>{stats.unresolved}</strong>
       </div>
     </section>
