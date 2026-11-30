@@ -96,8 +96,7 @@ export function generateAnalysisRecommendations(
       title: "Resolve critical issues first",
       description: `Your analysis found ${counts.critical} critical issue(s). These may indicate serious defects or security risks.`,
       priority: "high",
-      action:
-        "Review and fix every critical finding before deployment.",
+      action: "Review and fix every critical finding before deployment.",
     });
   }
 
@@ -106,8 +105,7 @@ export function generateAnalysisRecommendations(
       title: "Address high-severity findings",
       description: `There are ${counts.high} high-severity issue(s) that may affect reliability or maintainability.`,
       priority: "high",
-      action:
-        "Inspect the affected code and apply appropriate fixes.",
+      action: "Inspect the affected code and apply appropriate fixes.",
     });
   }
 
@@ -116,8 +114,7 @@ export function generateAnalysisRecommendations(
       title: "Improve code quality",
       description: `The analysis identified ${counts.medium} medium-severity issue(s).`,
       priority: "medium",
-      action:
-        "Refactor affected sections and review the suggested improvements.",
+      action: "Refactor affected sections and review the suggested improvements.",
     });
   }
 
@@ -126,23 +123,9 @@ export function generateAnalysisRecommendations(
       title: "Clean up minor issues",
       description: `There are ${counts.low} low-severity finding(s).`,
       priority: "low",
-      action:
-        "Address these during routine code cleanup.",
+      action: "Address these during routine code cleanup.",
     });
   }
-
-  const issueText = issues
-    .map((issue) =>
-      [
-        issue.type,
-        issue.rule,
-        issue.message,
-        issue.description,
-      ]
-        .filter(Boolean)
-        .join(" ")
-    )
-    .join(" ");
 
   for (const category of categories) {
     const matchingIssues = issues.filter((issue) => {
@@ -171,11 +154,9 @@ export function generateAnalysisRecommendations(
   if (issues.length === 0) {
     recommendations.push({
       title: "Keep up the good work",
-      description:
-        "No issues were reported by this analysis.",
+      description: "No issues were reported by this analysis.",
       priority: "low",
-      action:
-        "Continue following consistent coding and review practices.",
+      action: "Continue following consistent coding and review practices.",
     });
   }
 
