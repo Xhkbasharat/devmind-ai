@@ -26,49 +26,55 @@ const categories: RecommendationCategory[] = [
   {
     keywords: /security|injection|password|credential|secret|authentication|authorization|sql injection|xss/i,
     title: "Strengthen code security",
-    description:
-      "Some findings may indicate security weaknesses or unsafe handling of sensitive data.",
-    action:
-      "Review input validation, authentication, authorization, and sensitive-data handling.",
+    description: "Some findings may indicate security weaknesses or unsafe handling of sensitive data.",
+    action: "Review input validation, authentication, authorization, and sensitive-data handling.",
     priority: "high",
   },
   {
     keywords: /performance|slow|inefficient|memory|optimization|resource|time complexity/i,
     title: "Improve performance",
-    description:
-      "Some findings suggest opportunities to improve execution efficiency or resource usage.",
-    action:
-      "Review expensive operations, unnecessary loops, repeated calculations, and resource usage.",
+    description: "Some findings suggest opportunities to improve execution efficiency or resource usage.",
+    action: "Review expensive operations, unnecessary loops, repeated calculations, and resource usage.",
     priority: "medium",
   },
   {
     keywords: /exception|error handling|try|catch|broad except|unhandled|failure/i,
     title: "Improve error handling",
-    description:
-      "Some findings relate to exception handling or potentially unhandled failures.",
-    action:
-      "Handle expected exceptions explicitly and provide useful error messages.",
+    description: "Some findings relate to exception handling or potentially unhandled failures.",
+    action: "Handle expected exceptions explicitly and provide useful error messages.",
     priority: "medium",
   },
   {
     keywords: /complexity|nesting|long function|large function|maintainability|duplicate code/i,
     title: "Improve code maintainability",
-    description:
-      "Some findings suggest that parts of the code could be easier to understand and maintain.",
-    action:
-      "Consider smaller functions, reduced nesting, clearer naming, and reusable logic.",
+    description: "Some findings suggest that parts of the code could be easier to understand and maintain.",
+    action: "Consider smaller functions, reduced nesting, clearer naming, and reusable logic.",
     priority: "medium",
   },
   {
     keywords: /documentation|docstring|comment|missing description/i,
     title: "Improve code documentation",
-    description:
-      "Some findings indicate that code documentation may be incomplete.",
-    action:
-      "Document important functions, parameters, return values, and complex logic.",
+    description: "Some findings indicate that code documentation may be incomplete.",
+    action: "Document important functions, parameters, return values, and complex logic.",
     priority: "low",
   },
 ];
+
+function normalizeSeverity(severity?: string): string {
+  const normalized = severity?.toLowerCase().trim() || "info";
+
+  const aliases: Record<string, string> = {
+    informational: "info",
+    notice: "info",
+    warning: "medium",
+    moderate: "medium",
+    severe: "high",
+    blocker: "critical",
+    fatal: "critical",
+  };
+
+  return aliases[normalized] ?? normalized;
+}
 
 export function generateAnalysisRecommendations(
   issues: AnalysisIssue[]
@@ -83,7 +89,7 @@ export function generateAnalysisRecommendations(
   };
 
   for (const issue of issues) {
-    const severity = issue.severity?.toLowerCase();
+    const severity = normalizeSeverity(issue.severity);
 
     if (severity === "critical") counts.critical++;
     else if (severity === "high") counts.high++;
@@ -121,7 +127,7 @@ export function generateAnalysisRecommendations(
   if (counts.low > 0) {
     recommendations.push({
       title: "Clean up minor issues",
-      description: `There are ${counts.low} low-severity finding(s).`,
+      description: `The analysis identified ${counts.low} low-severity finding(s).`,
       priority: "low",
       action: "Address these during routine code cleanup.",
     });
