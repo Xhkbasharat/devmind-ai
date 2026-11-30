@@ -19,22 +19,29 @@
   gap: 9px;
   padding: 10px 16px;
   border-radius: 10px;
+  font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   transition:
     background 0.2s ease,
     border-color 0.2s ease,
-    transform 0.2s ease;
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .analysis-export-button:hover:not(:disabled) {
   transform: translateY(-1px);
 }
 
+.analysis-export-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
 .analysis-export-button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+  transform: none;
 }
 
 .analysis-export-button:focus-visible {
@@ -50,5 +57,16 @@
 
   .analysis-export-button {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .analysis-export-button {
+    transition: none;
+  }
+
+  .analysis-export-button:hover:not(:disabled),
+  .analysis-export-button:active:not(:disabled) {
+    transform: none;
   }
 }
